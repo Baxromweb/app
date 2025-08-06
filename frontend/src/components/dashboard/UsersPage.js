@@ -21,10 +21,14 @@ import {
 } from 'lucide-react';
 
 const UsersPage = () => {
+  const { toast } = useToast();
+  const [users, setUsers] = useState(mockUsers);
   const [searchTerm, setSearchTerm] = useState('');
   const [roleFilter, setRoleFilter] = useState('all');
   const [statusFilter, setStatusFilter] = useState('all');
   const [currentPage, setCurrentPage] = useState(1);
+  const [editingUser, setEditingUser] = useState(null);
+  const [deletingUser, setDeletingUser] = useState(null);
   const itemsPerPage = 10;
 
   // Filter users based on search term, role, and status
