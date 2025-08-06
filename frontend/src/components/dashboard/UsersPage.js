@@ -32,7 +32,7 @@ const UsersPage = () => {
   const itemsPerPage = 10;
 
   // Filter users based on search term, role, and status
-  const filteredUsers = mockUsers.filter(user => {
+  const filteredUsers = users.filter(user => {
     const matchesSearch = user.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
                          user.email.toLowerCase().includes(searchTerm.toLowerCase());
     const matchesRole = roleFilter === 'all' || user.role.toLowerCase() === roleFilter;
@@ -61,6 +61,61 @@ const UsersPage = () => {
       case 'banned': return 'destructive';
       default: return 'secondary';
     }
+  };
+
+  const handleUpdateUser = (updatedUser) => {
+    setUsers(prev => prev.map(user => 
+      user.id === updatedUser.id ? updatedUser : user
+    ));
+  };
+
+  const handleDeleteUser = (userId) => {
+    setUsers(prev => prev.filter(user => user.id !== userId));
+    toast({
+      title: "User Deleted",
+      description: "The user account has been permanently removed.",
+      variant: "destructive"
+    });
+  };
+
+  const handleBanUser = (user) => {
+    const updatedUser = { ...user, status: 'Banned' };
+    handleUpdateUser(updatedUser);
+    toast({
+      title: "User Banned",
+      description: `${user.name} has been banned from the platform.`,
+      variant: "destructive"
+    });
+  };
+
+  const handleUnbanUser = (user) => {
+    const updatedUser = { ...user, status: 'Active' };
+    handleUpdateUser(updatedUser);
+    toast({
+      title: "User Unbanned",
+      description: `${user.name} has been unbanned and can access the platform.`,
+    });
+  };
+
+  const handlePromoteUser = (user) => {
+    let newRole = 'Creator';
+    if (user.role === 'Backer') newRole = 'Creator';
+    else if (user.role === 'Creator') newRole = 'Admin';
+    
+    const updatedUser = { ...user, role: newRole };
+    handleUpdateUser(updatedUser);
+    toast({
+      title: "User Promoted",
+      description: `${user.name} has been promoted to ${newRole}.`,
+    });
+  };
+
+  const handleEditUser = (user) => {
+    setEditingUser(user);
+  };
+
+  const handleDeleteClick = (user) => {
+    setDeletingUser(user);
   };
 
   return (
