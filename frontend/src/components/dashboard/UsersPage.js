@@ -5,6 +5,9 @@ import { Input } from '../ui/input';
 import { Badge } from '../ui/badge';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../ui/select';
 import { mockUsers } from '../../mock';
+import { useToast } from '../../hooks/use-toast';
+import EditUserModal from '../modals/EditUserModal';
+import DeleteConfirmModal from '../modals/DeleteConfirmModal';
 import { 
   Search, 
   UserCheck, 
@@ -13,7 +16,8 @@ import {
   ChevronLeft, 
   ChevronRight,
   Mail,
-  Calendar
+  Calendar,
+  Edit
 } from 'lucide-react';
 
 const UsersPage = () => {
