@@ -5,6 +5,10 @@ import { Input } from '../ui/input';
 import { Badge } from '../ui/badge';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../ui/select';
 import { mockProjects } from '../../mock';
+import { useToast } from '../../hooks/use-toast';
+import EditProjectModal from '../modals/EditProjectModal';
+import ViewProjectModal from '../modals/ViewProjectModal';
+import DeleteConfirmModal from '../modals/DeleteConfirmModal';
 import { 
   Search, 
   Filter, 
@@ -16,14 +20,19 @@ import {
 } from 'lucide-react';
 
 const ProjectsPage = () => {
+  const { toast } = useToast();
+  const [projects, setProjects] = useState(mockProjects);
   const [searchTerm, setSearchTerm] = useState('');
   const [statusFilter, setStatusFilter] = useState('all');
   const [categoryFilter, setCategoryFilter] = useState('all');
   const [currentPage, setCurrentPage] = useState(1);
+  const [editingProject, setEditingProject] = useState(null);
+  const [viewingProject, setViewingProject] = useState(null);
+  const [deletingProject, setDeletingProject] = useState(null);
   const itemsPerPage = 10;
 
   // Filter projects based on search term, status, and category
-  const filteredProjects = mockProjects.filter(project => {
+  const filteredProjects = projects.filter(project => {
     const matchesSearch = project.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
                          project.creator.toLowerCase().includes(searchTerm.toLowerCase());
     const matchesStatus = statusFilter === 'all' || project.status.toLowerCase() === statusFilter;
@@ -44,6 +53,33 @@ const ProjectsPage = () => {
       case 'rejected': return 'destructive';
       default: return 'secondary';
     }
+  };
+
+  const handleUpdateProject = (updatedProject) => {
+    setProjects(prev => prev.map(project => 
+      project.id === updatedProject.id ? updatedProject : project
+    ));
+  };
+
+  const handleDeleteProject = (projectId) => {
+    setProjects(prev => prev.filter(project => project.id !== projectId));
+    toast({
+      title: "Project Deleted",
+      description: "The project has been permanently removed.",
+      variant: "destructive"
+    });
+  };
+
+  const handleViewProject = (project) => {
+    setViewingProject(project);
+  };
+
+  const handleEditProject = (project) => {
+    setEditingProject(project);
+  };
+
+  const handleDeleteClick = (project) => {
+    setDeletingProject(project);
   };
 
   return (
@@ -170,13 +206,28 @@ const ProjectsPage = () => {
                     </td>
                     <td className="p-4">
                       <div className="flex space-x-2">
-                        <Button variant="ghost" size="sm">
+                        <Button 
+                          variant="ghost" 
+                          size="sm"
+                          onClick={() => handleViewProject(project)}
+                          className="hover:bg-blue-50 hover:text-blue-600 dark:hover:bg-blue-950"
+                        >
                           <Eye className="h-4 w-4" />
                         </Button>
-                        <Button variant="ghost" size="sm">
+                        <Button 
+                          variant="ghost" 
+                          size="sm"
+                          onClick={() => handleEditProject(project)}
+                          className="hover:bg-yellow-50 hover:text-yellow-600 dark:hover:bg-yellow-950"
+                        >
                           <Edit className="h-4 w-4" />
                         </Button>
-                        <Button variant="ghost" size="sm" className="text-destructive hover:text-destructive">
+                        <Button 
+                          variant="ghost" 
+                          size="sm" 
+                          onClick={() => handleDeleteClick(project)}
+                          className="text-destructive hover:text-destructive hover:bg-red-50 dark:hover:bg-red-950"
+                        >
                           <Trash2 className="h-4 w-4" />
                         </Button>
                       </div>
@@ -217,6 +268,29 @@ const ProjectsPage = () => {
           )}
         </CardContent>
       </Card>
+
+      {/* Modals */}
+      <ViewProjectModal
+        project={viewingProject}
+        isOpen={!!viewingProject}
+        onClose={() => setViewingProject(null)}
+      />
+
+      <EditProjectModal
+        project={editingProject}
+        isOpen={!!editingProject}
+        onClose={() => setEditingProject(null)}
+        onUpdate={handleUpdateProject}
+      />
+
+      <DeleteConfirmModal
+        isOpen={!!deletingProject}
+        onClose={() => setDeletingProject(null)}
+        onConfirm={() => handleDeleteProject(deletingProject.id)}
+        title="Delete Project"
+        description="Are you sure you want to delete"
+        itemName={deletingProject?.title}
+      />
     </div>
   );
 };
