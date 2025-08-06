@@ -309,6 +309,23 @@ const UsersPage = () => {
           )}
         </CardContent>
       </Card>
+
+      {/* Modals */}
+      <EditUserModal
+        user={editingUser}
+        isOpen={!!editingUser}
+        onClose={() => setEditingUser(null)}
+        onUpdate={handleUpdateUser}
+      />
+
+      <DeleteConfirmModal
+        isOpen={!!deletingUser}
+        onClose={() => setDeletingUser(null)}
+        onConfirm={() => handleDeleteUser(deletingUser.id)}
+        title="Delete User"
+        description="Are you sure you want to delete"
+        itemName={deletingUser?.name}
+      />
     </div>
   );
 };
