@@ -232,18 +232,42 @@ const UsersPage = () => {
                     </td>
                     <td className="p-4">
                       <div className="flex space-x-2">
+                        <Button 
+                          variant="ghost" 
+                          size="sm"
+                          onClick={() => handleEditUser(user)}
+                          className="hover:bg-blue-50 hover:text-blue-600 dark:hover:bg-blue-950"
+                        >
+                          <Edit className="h-4 w-4 mr-1" />
+                          Edit
+                        </Button>
                         {user.status === 'Active' ? (
-                          <Button variant="ghost" size="sm" className="text-destructive hover:text-destructive">
+                          <Button 
+                            variant="ghost" 
+                            size="sm" 
+                            onClick={() => handleBanUser(user)}
+                            className="text-destructive hover:text-destructive hover:bg-red-50 dark:hover:bg-red-950"
+                          >
                             <UserX className="h-4 w-4 mr-1" />
                             Ban
                           </Button>
                         ) : (
-                          <Button variant="ghost" size="sm" className="text-green-600 hover:text-green-700">
+                          <Button 
+                            variant="ghost" 
+                            size="sm" 
+                            onClick={() => handleUnbanUser(user)}
+                            className="text-green-600 hover:text-green-700 hover:bg-green-50 dark:hover:bg-green-950"
+                          >
                             <UserCheck className="h-4 w-4 mr-1" />
                             Unban
                           </Button>
                         )}
-                        <Button variant="ghost" size="sm">
+                        <Button 
+                          variant="ghost" 
+                          size="sm"
+                          onClick={() => handlePromoteUser(user)}
+                          className="hover:bg-yellow-50 hover:text-yellow-600 dark:hover:bg-yellow-950"
+                        >
                           <Shield className="h-4 w-4 mr-1" />
                           Promote
                         </Button>
